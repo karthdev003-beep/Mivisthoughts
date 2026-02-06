@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>www.mivithoughts.www</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Baloo 2', cursive;
+      background: black;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    /* TAP TO START */
+    #tapScreen {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      cursor: pointer;
+    }
+
+    /* BONJOUR INTRO */
+    #bonjourIntro {
+      position: fixed;
+      inset: 0;
+      display: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    /* VIDEO BACKGROUND */
+    #bonjourVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+    }
+
+    /* OVERLAY RINGS */
+    #ringOverlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center,
+          rgba(0,0,0,0.9) 0%,
+          rgba(0,0,0,0.9) 18%,
+          rgba(255,179,71,0.85) 19%,
+          rgba(255,179,71,0.85) 32%,
+          rgba(230,92,0,0.85) 33%,
+          rgba(230,92,0,0.85) 48%,
+          rgba(179,0,0,0.85) 49%,
+          rgba(179,0,0,0.9) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* BONJOUR TEXT */
+    #bonjourText {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      letter-spacing: 4px;
+      color: #ffe8b0;
+      text-shadow:
+        3px 3px 0 #b30000,
+        -3px -3px 0 #e65c00;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    /* INTRO PAGE */
+    #intro {
+      display: none;
+      min-height: 100vh;
+      background: radial-gradient(circle, #ff0000 0%, #000 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .enter-btn {
+      background: #ffeb3b;
+      border: none;
+      color: black;
+      font-size: 1.3rem;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-weight: 800;
+      transition: transform 0.2s;
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* MAIN CONTENT */
+    #content {
+      display: none;
+      background: #111;
+      min-height: 100vh;
+      padding: 4rem 1rem;
+    }
+
+    img {
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- AUDIO (ONLY DURING INTRO) -->
+<audio id="introAudio" src="looney-tunes-classic-theme.mp3"></audio>
+
+<!-- TAP SCREEN -->
+<div id="tapScreen">
+  <h2 class="opacity-75">Tap anywhere to begin</h2>
+</div>
+
+<!-- BONJOUR INTRO -->
+<div id="bonjourIntro">
+
+  <!-- VIDEO BACKGROUND -->
+  <video id="bonjourVideo" src="karti.mp4" muted playsinline></video>
+
+  <!-- COLOR RINGS OVERLAY -->
+  <div id="ringOverlay"></div>
+
+  <!-- TEXT -->
+  <div id="bonjourText">BONJOUR!!!</div>
+</div>
+
+<!-- INTRO PAGE -->
+<section id="intro">
+  <div>
+    <h1 class="display-4 fw-bold mb-3">www.mivithoughts.www.mivi</h1>
+    <p class="lead mb-4">
+      A website strictly to protect the world from Mivi’s brain.
+    </p>
+    <button class="enter-btn" onclick="enterSite()">ENTER AT YOUR OWN RISK</button>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section id="content">
+  <h2 class="mb-4">What are we doing today??</h2>
+  <button class="enter-btn mb-5" onclick="revealMadness()">👇 click here to find out 👇</button>
+
+  <div id="imageBox" style="display:none;">
+    <p class="fs-4 mb-3">
+      When Chennai meets Sydney on a video call:
+    </p>
+    <img src="kart.png">
+  </div>
+</section>
+
+<script>
+  const audio = document.getElementById("introAudio");
+  const video = document.getElementById("bonjourVideo");
+
+  document.getElementById("tapScreen").addEventListener("click", () => {
+    document.getElementById("tapScreen").style.display = "none";
+    document.getElementById("bonjourIntro").style.display = "block";
+
+    // Start audio + video
+    audio.volume = 0.45;
+    audio.play();
+    video.currentTime = 0;
+    video.play();
+
+    // Spiral IN
+    gsap.fromTo("#bonjourText",
+      { scale: 0, rotation: -720, opacity: 0 },
+      { scale: 1, rotation: 0, opacity: 1, duration: 2, ease: "power4.out" }
+    );
+
+    // Hold exactly 13 seconds
+    setTimeout(() => {
+      gsap.to("#bonjourText", {
+        scale: 0,
+        rotation: 720,
+        opacity: 0,
+        duration: 2,
+        ease: "power4.in",
+        onComplete: () => {
+          // Stop everything
+          audio.pause();
+          audio.currentTime = 0;
+          video.pause();
+          video.currentTime = 0;
+
+          document.getElementById("bonjourIntro").style.display = "none";
+          document.getElementById("intro").style.display = "flex";
+        }
+      });
+    }, 13000);
+  });
+
+  function enterSite() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  }
+
+  function revealMadness() {
+    const box = document.getElementById("imageBox");
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
